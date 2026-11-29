@@ -24,10 +24,10 @@ apart, then classify.
 Every body of work is exactly one of:
 
 - **on the path** — on the critical path. Do it now.
-- **drift-guard** — off the path, but deferring it means redoing work later.
-  Do it now, and say why.
-- **off the path** — improves the end state, costs nothing to defer.
-  File it and move on.
+- **drift-guard** — off the path, but deferring it means redoing work later,
+  and it fits in one pull request in a repo that you already work in. Do it
+  now, and say why.
+- **off the path** — all other work. File it and move on.
 
 `critical-path.md` adds a fourth class for a session: **parallel track**.
 

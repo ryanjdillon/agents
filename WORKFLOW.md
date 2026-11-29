@@ -12,7 +12,8 @@ issues.
 
 - **Start.** Read the objective before other work. Then state the objective,
   the next open item on the path, and the class of your task: on the path,
-  parallel track, drift-guard, or off the path.
+  parallel track, drift-guard, or off the path. If there is no objective,
+  say so and do the task.
 - **Status.** If the newest status update of the initiative is more than
   7 days old, write one before other work.
 - **Off the path.** File the work and continue on the path.
@@ -55,9 +56,9 @@ Work descends from an objective, not from whatever is nearest to hand.
    state** independently. They are not the same path.
 4. Classify every body of work as one of:
    - **on the path** — do it now.
-   - **drift-guard** — not on the path, but deferring it causes rework; do it now.
-   - **off the path** — improves the end state, costs nothing to defer; file
-     it and move on.
+   - **drift-guard** — not on the path, but deferring it causes rework, and it
+     fits in one pull request in a repo that you already work in; do it now.
+   - **off the path** — all other work; file it and move on.
 
 The rule: no shortsighted shortcuts, and no gold-plating off the critical path.
 
@@ -69,7 +70,8 @@ When a fix or a discovery spawns work that is not on the current critical path:
 **file it as a Linear issue and continue.** Do not rabbit-hole, and do not
 silently expand scope.
 
-- Distinguish must-do-now (on the path, or a drift-guard) from file-for-later.
+- Do the work now only if it is on the path or a drift-guard. File all other
+  work.
 - Filing is not dropping — Linear is durable, so deferring loses nothing.
 - If the new work changes the plan, do a scope check (see above). Do not
   make a new plan in the middle of a change.
