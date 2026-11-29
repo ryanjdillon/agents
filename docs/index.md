@@ -6,6 +6,7 @@ docs give the reasons and the edge cases.
 - [Planning on Linear](planning-on-linear.md) — issue lifecycle, tiers, drift detection
 - [Planning strategically](planning-strategically.md) — initiative → project → critical path
 - [Staying on target](staying-on-target.md) — capture-and-continue
+- [The critical path](critical-path.md) — one objective, the scope check, the weekly update
 - [Sub-agents](subagents.md) — context hygiene and return contracts
 - [Doc discipline](doc-discipline.md) — docs alongside code, write-back
 - [Session handoff](session-handoff.md) — carrying state across sessions

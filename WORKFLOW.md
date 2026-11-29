@@ -4,6 +4,32 @@ These rules add to `SYSTEM.md` for an interactive coding session: Linear,
 sub-agents, hand-off, memory, and promotion. The reasons for each rule are in
 the `docs/` directory of <https://github.com/ryanjdillon/agents>.
 
+## Work from the current objective
+
+The current objective is the one Active initiative with priority Urgent. Its
+description has the done test and the critical path: an ordered list of
+issues.
+
+- **Start.** Read the objective before other work. Then state the objective,
+  the next open item on the path, and the class of your task: on the path,
+  parallel track, drift-guard, or off the path.
+- **Status.** If the newest status update of the initiative is more than
+  7 days old, write one before other work.
+- **Scope check.** Ask the owner before you do one of these: work off the
+  path that needs more than one pull request; a new project, repo, service,
+  credential or cost; a change to the path. Ask also when the owner requests
+  work that is off the path. Give the class, the cost, the effect on the
+  path, and your default.
+- **Parallel tracks.** Work in a track that the objective lists as
+  owner-approved needs no scope check. A new project in that track does.
+- **While you wait.** File the work and continue on the path. Do not start
+  the new work.
+- **End.** When a path item changes state, update the path in the
+  initiative. Report the path items that moved, the issues that you filed,
+  and the work that you did off the path.
+
+See `docs/critical-path.md`.
+
 ## Plan on Linear
 
 Linear is the source of truth for what is being worked on. The repo records how
@@ -48,8 +74,8 @@ silently expand scope.
 
 - Distinguish must-do-now (on the path, or a drift-guard) from file-for-later.
 - Filing is not dropping — Linear is durable, so deferring loses nothing.
-- If the new work invalidates the current plan, say so and stop; do not
-  improvise a new plan mid-change.
+- If the new work changes the plan, do a scope check (see above). Do not
+  make a new plan in the middle of a change.
 
 See `docs/staying-on-target.md`.
 
