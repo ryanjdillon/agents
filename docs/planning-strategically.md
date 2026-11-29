@@ -23,11 +23,13 @@ apart, then classify.
 
 Every body of work is exactly one of:
 
-- **strategic-critical** — on the critical path. Do it now.
+- **on the path** — on the critical path. Do it now.
 - **drift-guard** — off the path, but deferring it means redoing work later.
   Do it now, and say why.
-- **target-state-deferrable** — improves the end state, costs nothing to defer.
+- **off the path** — improves the end state, costs nothing to defer.
   File it and move on.
+
+`critical-path.md` adds a fourth class for a session: **parallel track**.
 
 If you cannot classify a piece of work, the plan is not finished.
 
@@ -44,7 +46,7 @@ critical path and the parallelisable branches are explicit rather than buried
 in prose.
 
 1. **Create the project.** Its description is the source of truth: settled
-   design decisions, the explicit critical path, what is out of scope or
+   design decisions, the order of its issues, what is out of scope or
    deferred (linked), and the definition of done. Set a priority.
 2. **Feature parents** — one per shippable slice, each carrying scope and a
    definition of done.

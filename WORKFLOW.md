@@ -15,15 +15,12 @@ issues.
   parallel track, drift-guard, or off the path.
 - **Status.** If the newest status update of the initiative is more than
   7 days old, write one before other work.
-- **Scope check.** Ask the owner before you do one of these: work off the
-  path that needs more than one pull request; a new project, repo, service,
-  credential or cost; a change to the path. Ask also when the owner requests
-  work that is off the path. Give the class, the cost, the effect on the
-  path, and your default.
-- **Parallel tracks.** Work in a track that the objective lists as
-  owner-approved needs no scope check. A new project in that track does.
-- **While you wait.** File the work and continue on the path. Do not start
-  the new work.
+- **Off the path.** File the work and continue on the path.
+- **Scope check.** Ask the owner before you do work off the path now; start
+  a new project, repo, service, credential or cost; or change the path. Ask
+  also when the owner requests work off the path that is more than a trivial
+  change. Give the class, the cost, the effect on the path, and your default.
+- **While you wait.** Continue on the path. Do not start the new work.
 - **End.** When a path item changes state, update the path in the
   initiative. Report the path items that moved, the issues that you filed,
   and the work that you did off the path.
@@ -57,10 +54,10 @@ Work descends from an objective, not from whatever is nearest to hand.
 3. Map the **critical path to the objective** and the **path to the target
    state** independently. They are not the same path.
 4. Classify every body of work as one of:
-   - **strategic-critical** — on the critical path; do it now.
+   - **on the path** — do it now.
    - **drift-guard** — not on the path, but deferring it causes rework; do it now.
-   - **target-state-deferrable** — improves the end state, costs nothing to
-     defer; file it and move on.
+   - **off the path** — improves the end state, costs nothing to defer; file
+     it and move on.
 
 The rule: no shortsighted shortcuts, and no gold-plating off the critical path.
 

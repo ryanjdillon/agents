@@ -13,16 +13,17 @@ asked for and makes the change unreviewable.
 
 ## When to break the default
 
-Do the new work now only if it is **strategic-critical** (the current task
-genuinely cannot land without it) or a **drift-guard** (deferring it means
-redoing the current change). Say which, out loud, before switching.
+Do the new work now only if it is **on the path** (the current task cannot
+land without it) or a **drift-guard** (a delay means redoing the current
+change). Say which, out loud, before switching. For all other work now, do
+the scope check in `critical-path.md`.
 
 ## When to stop instead
 
 If the discovery invalidates the plan itself — the approach cannot work, or the
-issue describes something that no longer exists — stop and say so. Do not
-improvise a replacement plan mid-change. A wrong plan executed well is the
-expensive failure.
+issue describes something that no longer exists — do the scope check and
+propose answer C (change the path). Do not improvise a replacement plan
+mid-change. A wrong plan executed well is the expensive failure.
 
 ## Reporting
 
