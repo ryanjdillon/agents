@@ -56,5 +56,5 @@ in prose.
    be an edge, or nobody can see the critical path at a glance.
 5. **Tests are the definition of done.** Written, run, and passing before a
    parent closes — and the parent-before-subs rule still applies.
-6. **Record the project in memory** with its issue range and critical path, so
-   a later session picks it up without re-deriving it.
+6. **Put the critical path in the initiative description**, not in memory,
+   so a later session reads it without re-deriving it. See `critical-path.md`.
