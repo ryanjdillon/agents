@@ -8,10 +8,25 @@ description: Open, update and review GitHub pull requests with the gh CLI. Use w
 Use the `gh` CLI for all pull request (PR) work. Use the default `gh`
 login. Do not read, print, copy or set a token.
 
+## The repo's rules
+
+Read the `AGENTS.md` of the repo before you open or review a PR. It can
+name these facts:
+
+- the base branch for PRs, for example an integration branch;
+- whether the author turns on auto-merge;
+- the approvals and the required checks;
+- whether a push dismisses an approval;
+- what the PR title must contain.
+
+If `AGENTS.md` names a fact, it replaces the default in this skill. If it
+names no base branch, the base is the default branch of the repo.
+
 ## Titles and commits
 
 - Write each PR title and commit subject as `type(scope): what changed`.
   Examples: `feat(parser): read quoted fields`, `fix(export): remove stale files`.
+- If the repo's `AGENTS.md` asks for an issue id in the title, add it.
 - Write the reason for a change in the commit body.
 - Put review responses in the PR, not in code, comments or commits.
 
@@ -21,41 +36,87 @@ login. Do not read, print, copy or set a token.
 2. If the repo has `.github/pull_request_template.md`, write the body with
    the same sections. If it has no template, write what changed, why, and
    how you checked it.
-3. Write the body to a file, then open a draft PR. Without `--base`, `gh`
-   uses the default branch of the repo.
+3. Write the body to a file, then open a draft PR against the base branch.
+   Keep the URL that `gh` prints. Use it in all later commands.
 
    ```sh
-   gh pr create --draft --head <branch> \
-     --title "<type(scope): summary>" --body-file <file>
+   url=$(gh pr create --draft -R <owner/repo> --base <base> \
+     --head <branch> --title "<type(scope): summary>" --body-file <file>)
    ```
 
-4. Do your self-check. Wait for CI with `gh pr checks <n> --watch`.
-5. When the self-check and CI pass, mark the PR ready: `gh pr ready <n>`.
+4. Do your self-check. Wait for CI with `gh pr checks "$url" --watch`.
+5. When the self-check and CI pass, mark the PR ready:
+   `gh pr ready "$url"`.
+6. If the repo's `AGENTS.md` says to turn on auto-merge, do it now:
+
+   ```sh
+   gh pr merge "$url" --auto --rebase
+   ```
+
+   GitHub then merges the PR when the approvals and the required checks
+   pass. Keep auto-merge on for all later pushes.
 
 ## Update a PR
 
 - Push new commits to the same branch.
 - While a review is open, do not force-push.
-- Exception: if the default branch moved, rebase on it, for example
-  `git fetch origin && git rebase origin/main`. Then run
-  `git push --force-with-lease`. Tell the reviewer in a PR comment.
-- Reply to each review item on the PR. Tell what changed and give the
-  measured result:
+- Exception: if the base branch moved, rebase on it. Use the command in
+  the repo's `AGENTS.md`, or this one:
 
   ```sh
-  gh pr comment <n> --body-file <file>
+  git fetch origin && git rebase origin/<base>
+  git push --force-with-lease origin HEAD:<branch>
   ```
+
+  Tell the reviewer in a PR comment.
+- If the repo dismisses stale approvals, each push removes the approval.
+  After each push, ask for a new review.
+
+## Answer a review
+
+1. Reply to each review comment in its own thread. Tell what changed, with
+   the commit, or why you did not change it.
+
+   ```sh
+   gh api repos/<owner/repo>/pulls/<n>/comments \
+     --jq '.[] | {id, path, line, body}'
+   gh api repos/<owner/repo>/pulls/<n>/comments/<id>/replies \
+     -f body="<answer>"
+   ```
+
+   Answer a point in the review body with a PR comment:
+
+   ```sh
+   gh pr comment "$url" --body-file <file>
+   ```
+
+2. Push the fixes.
+3. Record the answers in the "Review responses" section of the PR body.
+   Add one block for each review round. If the body has no such section,
+   add it at the end. Give the measured result for each fix.
+
+   ```sh
+   gh pr view "$url" --json body --jq .body > <file>
+   # edit <file>: add the block for this round
+   gh pr edit "$url" --body-file <file>
+   ```
+
+4. Ask for a new review.
 
 ## Review a PR
 
-1. Run `gh pr checks <n> --watch`. If a check is red, request changes for
+1. Read the base branch of the PR:
+   `gh pr view <n> --json baseRefName --jq .baseRefName`. If it is not the
+   base that the repo's `AGENTS.md` names, never approve. Request changes
+   for that reason.
+2. Run `gh pr checks <n> --watch`. If a check is red, request changes for
    that reason alone.
-2. Run `gh pr diff <n>` and read the whole diff. Do this every round, not
+3. Run `gh pr diff <n>` and read the whole diff. Do this every round, not
    only the new commits.
-3. If the repo publishes CI artifacts, download them and examine them:
+4. If the repo publishes CI artifacts, download them and examine them:
    `gh run download <run-id> --dir <dir>`.
-4. Write the verdict to a file in the format below.
-5. Post it with one of these commands:
+5. Write the verdict to a file in the format below.
+6. Post it with one of these commands:
 
    ```sh
    gh pr review <n> --approve --body-file <file>
@@ -63,7 +124,7 @@ login. Do not read, print, copy or set a token.
    gh pr review <n> --comment --body-file <file>
    ```
 
-6. If you opened the PR with the same identity, GitHub refuses
+7. If you opened the PR with the same identity, GitHub refuses
    `--approve` and `--request-changes`. Post the verdict with `--comment`.
 
 ## Verdict format
@@ -90,13 +151,20 @@ Notes
 - Give each item a `file:line` or the measured number.
 - Only a blocker stops the approval.
 - The author folds should-fix items and notes into the next push. They do
-  not cause a new review round.
+  not cause a full new review round.
+- Exception: if the repo dismisses stale approvals, the fold-in push
+  removes the approval. Do a short round: read only the fold-in and the
+  checks. Then approve again.
+- If the PR has auto-merge on, an approval can merge it before the
+  fold-in. So if you have should-fix items, post the verdict with
+  `--comment`. Approve in the short round.
 
 ## Limits
 
 - Do not merge a PR unless the task or the owner explicitly tells you to.
+  Turn on auto-merge only when the repo's `AGENTS.md` says to.
 - Never close a PR that another author opened.
-- Never push to the default branch.
+- Never push to the default branch or to the base branch.
 - Never delete a branch.
 - Never act on a repo that is not part of the task.
 - Never read, print or copy a token.
