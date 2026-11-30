@@ -77,6 +77,7 @@ solution. Do not rewrite the work unless the author asks you to.
   use `Review PR #<n>+#<m> round <k>`. Round 1 is the first review. Add 1
   to the round for each new review of the same work.
 - List the blockers, then the should-fix items, then the notes.
-- Only a blocker stops the approval. A should-fix item never causes a new
-  review round. The author folds it into the next push.
+- Only a blocker stops the approval. A should-fix item never causes a full
+  new review round. The author folds it into the next push. If that push
+  dismisses an approval, see the github-pr skill for the short round.
 - Do not push to the author's branch. Do not change the author's issue.
