@@ -11,16 +11,18 @@ login. Do not read, print, copy or set a token.
 ## The repo's rules
 
 Read the `AGENTS.md` of the repo before you open or review a PR. It can
-name these facts:
+name the facts in this list:
 
-- the base branch for PRs, for example an integration branch;
-- whether the author turns on auto-merge;
-- the approvals and the required checks;
-- whether a push dismisses an approval;
-- what the PR title must contain.
+- The base branch for PRs. An example is an integration branch.
+- Whether the author turns on auto-merge.
+- The merge method: rebase, squash or merge.
+- The approvals and the required checks.
+- Whether a push dismisses an approval.
+- What the PR title must contain.
 
 If `AGENTS.md` names a fact, it replaces the default in this skill. If it
-names no base branch, the base is the default branch of the repo.
+names no base branch, the base is the default branch of the repo. If it
+names no merge method, use rebase.
 
 ## Titles and commits
 
@@ -50,7 +52,7 @@ names no base branch, the base is the default branch of the repo.
 6. If the repo's `AGENTS.md` says to turn on auto-merge, do it now:
 
    ```sh
-   gh pr merge "$url" --auto --rebase
+   gh pr merge "$url" --auto --<method>   # --rebase, --squash or --merge
    ```
 
    GitHub then merges the PR when the approvals and the required checks
