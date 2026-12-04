@@ -20,12 +20,13 @@ sed 's/<[^>]*>/ /g' page.html | tr -s ' \n' | grep -i -n '<keyword>' | head
 - Static HTML pages work. Many shops send only JavaScript, and the text
   that you get is empty. If the text is empty, record the site as not
   readable.
-- If the HTTP code is `000`, the site blocks you or the text is empty, you
-  can read an archived copy of the same URL instead. Use only an existing
-  copy in a free public archive, for example the Internet Archive:
+- If the site blocks you or the text is empty, you can read the Internet
+  Archive's copy of the same URL instead. Use only an existing copy:
   `https://archive.org/wayback/available?url=<url>` gives the latest copy.
   Label the result as an archive copy (see "Labels"). If there is no copy,
   record the site as not readable.
+- If your fetch tool already gets the archive copy, do not call the
+  archive yourself. Your network can block the archive.
 - Do not solve a CAPTCHA, change the user agent or browser fingerprint to
   look like another client, or use a paid proxy, a paid service or Tor. To
   decline a cookie banner is permitted.
