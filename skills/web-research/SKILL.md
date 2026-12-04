@@ -20,11 +20,14 @@ sed 's/<[^>]*>/ /g' page.html | tr -s ' \n' | grep -i -n '<keyword>' | head
 - Static HTML pages work. Many shops send only JavaScript, and the text
   that you get is empty. If the text is empty, record the site as not
   readable.
-- If the site blocks you or the text is empty, you can read the Internet
-  Archive's copy of the same URL instead. Use only an existing copy:
+- If the site blocks you or the text is empty, you can read a saved copy
+  of the same URL instead. Use only the fallbacks named here: the Internet
+  Archive (saved copies).
   `https://archive.org/wayback/available?url=<url>` gives the latest copy.
-  Label the result as an archive copy (see "Labels"). If there is no copy,
-  record the site as not readable.
+  Do not use any other proxy, cache, translator or host. A new fallback is
+  added to this list by a reviewed change. Label the result as an archive
+  copy (see "Labels"). If there is no copy, record the site as not
+  readable.
 - If your fetch tool already gets the archive copy, do not call the
   archive yourself. Your network can block the archive.
 - Do not solve a CAPTCHA, change the user agent or browser fingerprint to
@@ -46,11 +49,11 @@ Give each figure one label:
 - **[read]**: The figure is in text that you fetched in this task. Give the
   full URL and the date that you read it. Do not round the figure more than
   the page does.
-- **[read, archive copy]**: As **[read]**, but the text came from an archive
-  or cache, not from the live page. Give the original URL, the service, the
-  snapshot URL and the date of the copy, for example "Internet Archive copy
-  of 2026-10-31". The live page can have changed since that date. Say so
-  for a price, a deadline or a rule.
+- **[read, archive copy]**: As **[read]**, but the text came from a named
+  fallback, not from the live page. The label names the service and the
+  date of the copy, for example "Internet Archive copy, 2026-10-31". Also
+  give the original URL and the snapshot URL. The live page can have
+  changed since that date. Say so for a price, a deadline or a rule.
 - **[estimate]**: The figure comes from memory, a conversion or your own
   reasoning. Tell how you got it.
 - **[unverified]**: You could not open the source. If the task asks for the
