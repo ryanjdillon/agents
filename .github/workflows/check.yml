@@ -28,7 +28,7 @@ jobs:
       - name: Promotion tests
         run: python3 -m unittest discover -s scripts
 
-      - uses: ryanjdillon/workflows/check-instructions@0ae2525b9076d339c9d0d24fc8af69b1c703ad07 # v1.5.2
+      - uses: ryanjdillon/workflows/check-instructions@d5ac5616b002b89097752e2595473454941e843f # v1.6.0
         with:
           files: SYSTEM.md WORKFLOW.md AGENTS.md
 

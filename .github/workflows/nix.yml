@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   nix:
-    uses: ryanjdillon/workflows/.github/workflows/nix-check.yml@0ae2525b9076d339c9d0d24fc8af69b1c703ad07 # v1.5.2
+    uses: ryanjdillon/workflows/.github/workflows/nix-check.yml@d5ac5616b002b89097752e2595473454941e843f # v1.6.0
