@@ -15,7 +15,7 @@ repos:
         language: system
         pass_filenames: false
   - repo: https://github.com/ryanjdillon/workflows
-    rev: 0ae2525b9076d339c9d0d24fc8af69b1c703ad07 # frozen: v1.5.2
+    rev: d5ac5616b002b89097752e2595473454941e843f # frozen: v1.6.0
     hooks:
       - id: check-instructions
         # The shared hook knows only AGENTS.md and SYSTEM.md.
