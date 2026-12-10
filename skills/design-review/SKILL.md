@@ -16,12 +16,13 @@ solution. Do not rewrite the work unless the author asks you to.
    a reason, or confirm that it is fixed.
 3. Read the CI result first. If CI is red, request changes for that reason.
    Do not run again a check that CI ran.
-4. Write down the invariants that the work must keep: the rules that are
-   always true, such as "the firmware that runs is the firmware that was
-   verified". Take them from the requirement, from the `## Invariants`
-   section of the repo's `AGENTS.md`, and from the code's intent. Put the
-   list at the top of the review. A review that knows its invariants finds
-   far more logic bugs than a blind review.
+4. Make a list of the invariants of the work. An invariant is a rule that
+   is always true, for example "the firmware that runs is the firmware
+   that the ROM verified". Take them from the requirement, from the
+   `Invariants:` list of the work issue (follow the issue that your review
+   issue names), from the `## Invariants` section of the repo's
+   `AGENTS.md` if it has one, and from the intent of the code. Put the list in the review, after the
+   verdict line and before the blockers.
 
 ## How to review
 
@@ -39,14 +40,16 @@ A logic bug breaks an invariant without a crash, so no test fails on its
 own. Look for it in this way:
 
 1. Check the change against each invariant from your list.
-2. For a security gate, a parser, a state machine or a verifier, write a
-   short informal proof that the invariant holds. Give the assumptions,
+2. If the change is a security gate, parser, state machine or verifier,
+   write an informal proof that the invariant holds. Give the assumptions,
    then each step. The proof does not have to be correct. Each step that
    you cannot prove from the code is a suspect.
-3. Make each suspect into a concrete input. Run it and record the wrong
-   output, or the difference between the old and the new code.
-4. A logic finding without a reproducing input is a **hypothesis**, not a
-   blocker. Say what input you tried and why it did not show the bug.
+3. Make each suspect into a concrete input. Run it. Record the output that
+   breaks the invariant. If the work cannot run, trace the input through
+   the work step by step.
+4. If a logic finding has no reproducing input, mark it as a **note** and
+   start it with `Hypothesis:`. Give the input that you tried and tell why
+   it did not show the bug. This rule does not apply to a safety hazard.
 
 Patterns that often break an invariant:
 
@@ -54,8 +57,8 @@ Patterns that often break an invariant:
   of the data, then uses another read or an older copy of the same data.
 - **Trust from a property that the caller controls.** Access depends on a
   header, a flag or a state that any caller can set.
-- **One rule misses a check that its siblings have.** Compare the changed
-  rule with the similar rules near it. Look for a missing width, type,
+- **One rule misses a check that similar rules have.** Compare the changed
+  rule with the similar rules. Look for a missing width, type,
   unit or bounds condition.
 
 ## Checklist
