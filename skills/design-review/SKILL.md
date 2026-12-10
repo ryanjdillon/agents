@@ -16,6 +16,12 @@ solution. Do not rewrite the work unless the author asks you to.
    a reason, or confirm that it is fixed.
 3. Read the CI result first. If CI is red, request changes for that reason.
    Do not run again a check that CI ran.
+4. Write down the invariants that the work must keep: the rules that are
+   always true, such as "the firmware that runs is the firmware that was
+   verified". Take them from the requirement, from the `## Invariants`
+   section of the repo's `AGENTS.md`, and from the code's intent. Put the
+   list at the top of the review. A review that knows its invariants finds
+   far more logic bugs than a blind review.
 
 ## How to review
 
@@ -26,6 +32,31 @@ solution. Do not rewrite the work unless the author asks you to.
 - Run one or more negative checks. Give the work a known defect and make
   sure that the check fails.
 - A review that only reads the diff is not complete.
+
+### Logic bugs
+
+A logic bug breaks an invariant without a crash, so no test fails on its
+own. Look for it in this way:
+
+1. Check the change against each invariant from your list.
+2. For a security gate, a parser, a state machine or a verifier, write a
+   short informal proof that the invariant holds. Give the assumptions,
+   then each step. The proof does not have to be correct. Each step that
+   you cannot prove from the code is a suspect.
+3. Make each suspect into a concrete input. Run it and record the wrong
+   output, or the difference between the old and the new code.
+4. A logic finding without a reproducing input is a **hypothesis**, not a
+   blocker. Say what input you tried and why it did not show the bug.
+
+Patterns that often break an invariant:
+
+- **Check, then use a second copy.** The code verifies or redacts one read
+  of the data, then uses another read or an older copy of the same data.
+- **Trust from a property that the caller controls.** Access depends on a
+  header, a flag or a state that any caller can set.
+- **One rule misses a check that its siblings have.** Compare the changed
+  rule with the similar rules near it. Look for a missing width, type,
+  unit or bounds condition.
 
 ## Checklist
 
@@ -54,7 +85,9 @@ solution. Do not rewrite the work unless the author asks you to.
      review. They contain no review item numbers and no review words such
      as "blocker", "should-fix", "finding N", "re-review" or "hand-back".
    - A commit message refers to its issue. This is correct and expected.
-8. **Scope.** Mark changes that are not related to the requirement, and
+8. **Invariants.** Each invariant from your list holds, or the review
+   gives a reproducing input that breaks it.
+9. **Scope.** Mark changes that are not related to the requirement, and
    features that nobody asked for.
 
 ## Verdict
