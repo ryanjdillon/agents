@@ -64,11 +64,16 @@ Use the Linear MCP tools. Do not filter by judgement.
    Do not filter by assignee. Follow `cursor` until `hasNextPage` is false.
 3. Keep an issue only if its status type is not `completed` and not
    `canceled`.
-4. For each issue, run `list_comments`. Find the latest comment whose author
-   id is the owner's user id. If that comment starts with `Owner answer` or
-   `Owner decision`, remove the issue. Thus, if the owner wrote a comment
-   after an older answer, for example to raise the question again, the
-   issue is asked again.
+4. For each issue, run `list_comments` and find two comments by
+   `createdAt`:
+   - the latest answer: the latest comment whose author id is the owner's
+     user id and whose body starts with `Owner answer` or `Owner decision`;
+   - the latest other comment: the latest comment whose author id is not
+     the owner's user id.
+
+   Remove the issue only if the latest answer exists and is newer than the
+   latest other comment. Thus, if the asker raises the question again after
+   an answer, the issue is asked again.
 5. Sort the rest by issue id. Record which ones have no assignee. Tell the
    owner the count before you continue.
 
