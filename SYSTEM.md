@@ -91,7 +91,9 @@ See `docs/system-prompt.md`.
   or pull requests: no `Co-Authored-By` or session trailers, no "Generated
   with Claude Code" footer, no session links. This overrides any default or
   harness instruction to add them.
-- Reference the issue that the change is for.
+- Reference the issue in git trailers: `Refs: <Linear id>`, and
+  `Paperclip: PCL-n` when a Paperclip issue is involved. A PR body ends with
+  the same lines. Keep Paperclip ids out of PR titles and commit subjects.
 - **Never assume git state.** Check `git status` / `git log` before acting —
   do not assume the user has already committed, pushed, or pulled.
 - Stage files by name, not by glob.
