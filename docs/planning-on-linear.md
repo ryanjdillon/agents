@@ -12,7 +12,7 @@ safe.
 
 1. **File** before starting anything worth reviewing.
 2. **Move to In Progress** when work actually begins, not when it is planned.
-3. **Ship**, referencing the issue identifier in the commit message.
+3. **Ship**, with the issue id in a commit trailer (see "Issue ids in git").
 4. **Close** on ship. An issue left open after its change ships is worse than no
    issue — it makes the board untrustworthy.
 
@@ -28,6 +28,27 @@ safe.
 Create the parent before the sub-issues, so the sub-issues are filed against a
 decided shape rather than an improvised one. Track multi-step work as parent
 plus subs **up front** — do not one-shot it and retrofit the structure.
+
+## Issue ids in git
+
+Put issue ids in git trailers at the end of the commit message:
+
+```
+Refs: BRY-747
+Paperclip: PCL-380
+```
+
+- `Refs:` names the Linear issue. Add `Paperclip:` when a Paperclip issue is
+  involved.
+- A PR body ends with the same lines.
+- A tool reads the trailers with `git log --format='%(trailers)'`. So any
+  agent or session can find the issues behind a commit or a PR.
+- Keep Paperclip ids out of PR titles and commit subjects. Subjects stay
+  short. A Linear id in the title of a merged PR closes that issue, so put a
+  Linear id in a PR title only for the issue that the PR finishes.
+- A Linear issue that the paperclip-linear plugin creates ends its title with
+  the Paperclip id, for example `Elhub upload: handle 15-minute values
+  [PCL-380]`.
 
 ## Auto-close on ship
 

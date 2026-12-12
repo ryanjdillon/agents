@@ -30,6 +30,10 @@ names no merge method, use rebase.
   Examples: `feat(parser): read quoted fields`, `fix(export): remove stale files`.
 - If the repo's `AGENTS.md` asks for an issue id in the title, add it.
 - Write the reason for a change in the commit body.
+- End the commit message with issue trailers: `Refs: <Linear id>`, and
+  `Paperclip: PCL-n` when a Paperclip issue is involved.
+- End the PR body with the same trailer lines.
+- Do not put a Paperclip id in a PR title or commit subject.
 - Put review responses in the PR, not in code, comments or commits.
 
 ## Open a PR
