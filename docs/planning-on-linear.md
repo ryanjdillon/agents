@@ -41,14 +41,15 @@ Paperclip: PCL-380
 - `Refs:` names the Linear issue. Add `Paperclip:` when a Paperclip issue is
   involved.
 - A PR body ends with the same lines.
-- A tool reads the trailers with `git log --format='%(trailers)'`. So any
-  agent or session can find the issues behind a commit or a PR.
-- Keep Paperclip ids out of PR titles and commit subjects. Subjects stay
-  short. A Linear id in the title of a merged PR closes that issue, so put a
-  Linear id in a PR title only for the issue that the PR finishes.
-- A Linear issue that the paperclip-linear plugin creates ends its title with
-  the Paperclip id, for example `Elhub upload: handle 15-minute values
-  [PCL-380]`.
+- A tool reads the trailers with `git log --format='%(trailers)'`. Any agent
+  or session can then find the issues behind a commit or a PR.
+- Keep Paperclip ids out of PR titles and commit subjects, so that subjects
+  stay short.
+- A Linear id in the title of a merged PR closes that issue. Put a Linear id
+  in a PR title only for the issue that the PR finishes.
+- From paperclip-linear 0.1.17, a Linear issue that the plugin creates ends
+  its title with the Paperclip id, for example
+  `Elhub upload: handle 15-minute values [PCL-380]`.
 
 ## Auto-close on ship
 
