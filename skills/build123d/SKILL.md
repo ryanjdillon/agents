@@ -8,6 +8,8 @@ description: Verified build123d 0.11.1 practices to build, measure, test and exp
 These facts are verified on build123d 0.11.1. For another version, or for
 an API that is not here, test it in a short script before you use it.
 
+To try a quick concept or a blockout first, see the sculta skill.
+
 ## Parameters
 
 - Put the dimensions in a `dataclass`. Give each dimension a name. Calculate
